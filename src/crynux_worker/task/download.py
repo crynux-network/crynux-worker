@@ -1,7 +1,6 @@
 import logging
 import os
 import signal
-import traceback
 from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime
 from queue import Empty, Queue
@@ -14,11 +13,11 @@ from crynux_worker.config import Config
 from crynux_worker.log import RotatingFileStream
 from crynux_worker.model import (
     DownloadTaskInput,
-    ErrorResult,
     SuccessResult,
     TaskResult,
 )
 
+from crynux_worker.error_result import download_error_result
 from .gpu_count import visible_gpu_count
 from .runner import TaskRunner
 
@@ -114,15 +113,13 @@ def download_worker(
                                     gpt_config,
                                 ),
                             )
-                        except Exception:
-                            tb = traceback.format_exc()
+                        except Exception as e:
                             res = TaskResult(
                                 task_name="download",
                                 task_id_commitment=task_input.task_id,
-                                result=ErrorResult(
-                                    status="error",
-                                    traceback=tb,
-                                    gpu_count=visible_gpu_count(),
+                                result=download_error_result(
+                                    e,
+                                    visible_gpu_count(),
                                 ),
                             )
                         result_queue.put(res)

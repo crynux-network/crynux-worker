@@ -1,7 +1,6 @@
 import logging
 import os
 import signal
-import traceback
 from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime
 from queue import Empty, Queue
@@ -18,7 +17,6 @@ from crynux_worker.gpu_residency import (
     release_gpu_residency,
 )
 from crynux_worker.model import (
-    ErrorResult,
     InferenceTaskInput,
     SuccessResult,
     TaskResult,
@@ -26,6 +24,7 @@ from crynux_worker.model import (
 )
 from crynux_worker.model_cache import ModelCache
 
+from crynux_worker.error_result import inference_error_result
 from .gpu_count import executed_gpu_count_for_inference
 from .runner import TaskRunner
 
@@ -132,14 +131,12 @@ def inference_worker(
                             )
                         except Exception as e:
                             _logger.exception(e)
-                            tb = traceback.format_exc()
                             res = TaskResult(
                                 task_name="inference",
                                 task_id_commitment=task_input.task_id,
-                                result=ErrorResult(
-                                    status="error",
-                                    traceback=tb,
-                                    gpu_count=executed_gpu_count_for_inference(
+                                result=inference_error_result(
+                                    e,
+                                    executed_gpu_count_for_inference(
                                         task_input.task_type
                                     ),
                                 ),

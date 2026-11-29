@@ -19,6 +19,16 @@ class SuccessResult(BaseModel):
 
 class ErrorResult(BaseModel):
     status: Literal["error"]
+    # Closed set consumed by the Node for protocol classification and restart policy.
+    error_type: Literal[
+        "task_invalid",
+        "model_not_downloaded",
+        "execution_error",
+        "download_error",
+    ]
+    # Human-readable failure explanation. For task_invalid this becomes the
+    # protocol error_message on report_task_error.
+    message: str
     traceback: str
     # GPUs actually used for this failed task. TP uses the final world size
     # (after reduce_gpus when applicable); classic / SD use the visible count.
