@@ -225,7 +225,7 @@ class RunnerEnforcementTests(unittest.TestCase):
     def _run_llm(self, task_args, execution_model_files):
         with (
             tempfile.TemporaryDirectory() as output_dir,
-            patch.dict(os.environ, {}, clear=True),
+            patch.dict(os.environ, {"GPT_EXECUTOR": ""}),
             patch("gpt_task.inference.run_task", return_value={}) as run_task,
         ):
             HFTaskRunner().inference(

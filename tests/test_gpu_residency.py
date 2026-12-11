@@ -46,7 +46,7 @@ class GPUResidencyTests(unittest.TestCase):
         model_cache = MagicMock()
 
         with (
-            patch.dict("os.environ", {}, clear=True),
+            patch.dict("os.environ", {"GPT_EXECUTOR": ""}),
             patch("gpt_task.inference.shutdown_tp_executor") as shutdown,
         ):
             prepare_gpu_for_task(TaskType.LLM, model_cache)

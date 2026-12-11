@@ -1,6 +1,6 @@
 sd_task
 gpt_task
-PyYAML==6.0.2
+PyYAML==6.0.3
 pydantic==2.12.5
 pydantic-settings==2.6.1
 websockets==14.1

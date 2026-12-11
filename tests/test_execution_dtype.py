@@ -197,7 +197,7 @@ class ExecutionDtypeTests(unittest.TestCase):
 
         with (
             tempfile.TemporaryDirectory() as output_dir,
-            patch.dict(os.environ, {}, clear=True),
+            patch.dict(os.environ, {"GPT_EXECUTOR": ""}),
             patch(
                 "gpt_task.inference.run_task", return_value=runner_response
             ) as run_task,
@@ -230,7 +230,7 @@ class ExecutionDtypeTests(unittest.TestCase):
 
         with (
             tempfile.TemporaryDirectory() as output_dir,
-            patch.dict(os.environ, {"GPT_EXECUTOR": "tensor_parallel"}, clear=True),
+            patch.dict(os.environ, {"GPT_EXECUTOR": "tensor_parallel"}),
             patch(
                 "gpt_task.inference.tp.run_task_tp",
                 return_value=runner_response,
@@ -259,7 +259,7 @@ class ExecutionDtypeTests(unittest.TestCase):
 
         with (
             tempfile.TemporaryDirectory() as output_dir,
-            patch.dict(os.environ, {}, clear=True),
+            patch.dict(os.environ, {"GPT_EXECUTOR": ""}),
             patch("gpt_task.inference.run_task", return_value={"choices": []}),
             patch("gpt_task.inference.get_execution_dtype", new=None),
         ):

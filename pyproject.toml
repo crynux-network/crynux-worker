@@ -7,7 +7,7 @@ name = "crynux-worker"
 authors = [{ name = "iwehf", email = "henry.lee@crynux.io" }]
 description = "Task worker for crynux node"
 readme = "README.md"
-requires-python = ">=3.7"
+requires-python = ">=3.14"
 classifiers = ["Programming Language :: Python :: 3"]
 version = "3.8.1"
 dependencies = [
